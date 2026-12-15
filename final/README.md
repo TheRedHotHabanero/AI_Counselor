@@ -7,6 +7,13 @@
 This folder contains the report source, its embedded original images, the
 compiled `report.pdf` and the integrated R analysis.
 
+## Presentation and questionnaire
+
+- [`presentation/`](presentation/) contains the final presentation slides and
+  the video produced for the project.
+- [`AI Counselor_google_forms.pdf`](AI%20Counselor_google_forms.pdf) is a PDF
+  copy of the Google Forms questionnaire prepared by the group.
+
 ## Run the analysis
 
 Open a terminal in this folder. Install R and, once, the required packages:

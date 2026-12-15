@@ -690,27 +690,32 @@ print(tab_occupation)
 print(tab_nationality)
 
 # --- 2. DESCRIPTIVE PLOTS (ggplot2) ---
+# Larger axis text remains legible when plots are scaled in the report.
+report_axis_theme <- function() {
+  theme(axis.title = element_text(size = 19), axis.text = element_text(size = 17))
+}
 # Plot 1: Age distribution
 # WHAT: plot 1 - histogram of age, with bars one year wide.
 ggplot(df, aes(x = Age)) +
   geom_histogram(binwidth = 1, fill = "steelblue", color = "white") +
   labs(title = "Age distribution of the sample", x = "Age", y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 # Plot 2: Gender distribution
 # WHAT: plot 2 - number of people for each gender, the most frequent first.
 ggplot(df, aes(x = fct_infreq(as.character(Gender)))) +
   geom_bar(fill = "darkseagreen") +
   labs(title = "Distribution by gender", x = "Gender", y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 # Plot 3: Main occupation distribution
 # WHAT: plot 3 - number of people for each occupation; the labels are slanted.
 ggplot(df, aes(x = fct_infreq(as.character(Main.occupation)))) +
   geom_bar(fill = "coral") +
+  scale_x_discrete(labels = function(x) stringr::str_wrap(x, width = 14)) +
   labs(title = "Main occupation", x = "Occupation", y = "Count") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+  theme_minimal(base_size = 14) + report_axis_theme() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5))
 
 # Plot 4: Nationality distribution
 # WHAT: plot 4 - number of people for each nationality, as horizontal bars.
@@ -720,7 +725,7 @@ df |>
   geom_col(fill = "slateblue") +
   coord_flip() +
   labs(title = "Distribution by nationality", x = "Nationality", y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 
 # ==============================================================================
@@ -786,7 +791,7 @@ p_parents <- df |>
   geom_bar(fill = "steelblue") +
   coord_flip() +
   labs(title = "Parents' Education Level", x = NULL, y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_parents)
 
@@ -796,7 +801,7 @@ p_ses <- df |>
   geom_bar(fill = "cadetblue") +
   scale_x_continuous(breaks = 1:10) +
   labs(title = "Perceived Socioeconomic Status (1-10)", x = "Ladder Score", y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_ses)
 
@@ -809,7 +814,7 @@ p_talk_noai <- df |>
   ggplot(aes(x = Support.talk.fraquency.noAI)) +
   geom_bar(fill = "darkseagreen") +
   labs(title = "Frequency of Talking to Someone (Non-AI)", x = NULL, y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_talk_noai)
 
@@ -817,7 +822,7 @@ p_network <- ggplot(tab_network, aes(x = reorder(option, n), y = pct_valid_respo
   geom_col(fill = "slateblue") +
   coord_flip() +
   labs(title = "Personal Support Network (Multiple Choice)", x = NULL, y = "% of Valid Respondents") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_network)
 
@@ -897,12 +902,13 @@ p_ai_freq_comp <- df |>
   mutate(frequency = factor(frequency, levels = freq_levels)) |>
   ggplot(aes(x = frequency, fill = usage_type)) +
   geom_bar(position = "dodge") +
+  scale_x_discrete(labels = function(x) stringr::str_wrap(x, width = 7)) +
   labs(
     title = "AI Usage Frequency: General vs. Emotional Support",
     x = NULL, y = "Count", fill = NULL
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 20, hjust = 1), legend.position = "top")
+  theme_minimal(base_size = 14) + report_axis_theme() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 0.5), legend.position = "top")
 
 print(p_ai_freq_comp)
 
@@ -910,7 +916,7 @@ p_situations <- ggplot(tab_situations, aes(x = reorder(option, n), y = pct_valid
   geom_col(fill = "coral") +
   coord_flip() +
   labs(title = "Situations Where AI Was Used (Multiple Choice)", x = NULL, y = "% of Valid Respondents") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_situations)
 
@@ -919,7 +925,7 @@ p_decision <- ggplot(tab_decision, aes(x = reorder(AI.decision.role, n), y = pct
   coord_flip() +
   scale_x_discrete(labels = function(x) str_wrap(x, width = 38)) +
   labs(title = "Role of AI in Personal Decisions", x = NULL, y = "% of Sample") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_decision)
 
@@ -928,7 +934,7 @@ p_dilemma <- ggplot(tab_dilemma, aes(x = reorder(Personal.dilemma.reaction, n), 
   coord_flip() +
   scale_x_discrete(labels = function(x) str_wrap(x, width = 38)) +
   labs(title = "Typical Reaction to a Personal Dilemma", x = NULL, y = "% of Respondents") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_dilemma)
 
@@ -969,7 +975,7 @@ p_mhp_sess <- df |>
   ggplot(aes(x = fct_infreq(Session.mental.health.profess))) +
   geom_bar(fill = "seagreen") +
   labs(title = "Sessions with Mental Health Professionals", x = NULL, y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_mhp_sess)
 
@@ -979,7 +985,7 @@ p_afford <- df |>
   geom_bar(fill = "darkorange2") +
   coord_flip() +
   labs(title = "Affordability of Private Therapy Sessions", x = NULL, y = "Count") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_afford)
 
@@ -987,7 +993,7 @@ p_barriers <- ggplot(tab_barriers, aes(x = reorder(option, n), y = pct_valid_res
   geom_col(fill = "indianred3") +
   coord_flip() +
   labs(title = "Barriers to Accessing Mental Health Professionals", x = NULL, y = "% of Valid Respondents") +
-  theme_minimal()
+  theme_minimal(base_size = 14) + report_axis_theme()
 
 print(p_barriers)
 
@@ -1040,7 +1046,7 @@ p_likert_agree <- ggplot(likert_summary, aes(x = reorder(variable, pct_agree_4_5
     title = "Agreement (Score 4-5 out of 5) on AI Perceptions and Risks",
     x = NULL, y = "% of Respondents Scoring 4 or 5", fill = NULL
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) + report_axis_theme() +
   theme(legend.position = "top")
 
 print(p_likert_agree)
@@ -1300,6 +1306,7 @@ barplot(
   col = "gray70",
   ylab = "Mean frequency of AI use for emotional support (0-4)",
   xlab = "How often there is someone to talk to",
+  cex.lab = 1.3, cex.axis = 1.25,
   main = "Elisa's hypothesis: the bars are expected to decline"
 )
 dev.off()
@@ -1434,10 +1441,12 @@ survey <- read_csv(file.path("data", "final_data.csv"), show_col_types = FALSE)
 # --- setup copied from the group script (part 0.1) ---
 # WHAT: theme_set / theme_update give every plot the same look (centred bold titles).
 # one look for every plot, with centred titles
-theme_set(theme_minimal(base_size = 12))
+theme_set(theme_minimal(base_size = 14) + report_axis_theme())
 theme_update(
   plot.title = element_text(face = "bold", hjust = 0.5),
   plot.subtitle = element_text(hjust = 0.5),
+  axis.title = element_text(size = 19),
+  axis.text = element_text(size = 17),
   plot.title.position = "plot",
   panel.grid.minor = element_blank()
 )
@@ -1464,7 +1473,7 @@ plot_line <- function(data, x, y, title, xlab, xbreaks,
     geom_smooth(method = "lm", formula = y ~ x, color = "firebrick", fill = "firebrick") +
     scale_x_continuous(breaks = xbreaks) +
     scale_y_continuous(breaks = ybreaks, labels = ylabels) +
-    labs(title = title, x = xlab, y = ylab)
+    labs(title = title, x = stringr::str_wrap(xlab, width = 43), y = ylab)
 }
 
 # --- the five predictors and Y, copied from the group script (part 3.1) ---
@@ -1870,13 +1879,13 @@ plot_groups <- function(tab, col_users, col_nonusers, title, digits = 1, x_limit
   ggplot(long, aes(x = Value, y = Option, fill = Group)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.75) +
     geom_text(aes(label = if (digits == 2) sprintf("%.2f", Value) else as.character(round(Value, digits))),
-              position = position_dodge(width = 0.8), hjust = -0.15, size = 3.5) +
+              position = position_dodge(width = 0.8), hjust = -0.15, size = 5) +
     # colours and layout: extra room on the right of the plot for the labels, the
     # legend above the plot so it never covers the bars
     scale_fill_manual(values = c("Users" = "lightblue", "Non-users" = "orange")) +
     scale_x_continuous(limits = x_limits, expand = expansion(mult = c(0, 0.12))) +
     labs(title = title, x = NULL, y = NULL, fill = NULL) +
-    theme_minimal(base_size = 12) +
+    theme_minimal(base_size = 14) + report_axis_theme() +
     theme(legend.position = "top",
           panel.grid.major.y = element_blank(),
           plot.title = element_text(face = "bold"))
