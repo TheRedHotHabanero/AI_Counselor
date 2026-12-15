@@ -1,2 +1,11 @@
 /build/
 /output/
+/.latexmkrc
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz

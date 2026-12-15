@@ -1855,7 +1855,7 @@ make_table <- function(column, words, labels) {
 # plot_groups(): bars for two columns of a table, users against non-users.
 # tab = the table, col_users / col_nonusers = names of the two columns to plot
 #  Horizontal bar chart: users (blue) vs. non-users (orange)
-plot_groups <- function(tab, col_users, col_nonusers, title) {
+plot_groups <- function(tab, col_users, col_nonusers, title, digits = 1, x_limits = NULL) {
   # long format: one row per option and group, as ggplot needs
   long <- data.frame(
     Option = rep(tab$Option, 2),
@@ -1869,12 +1869,12 @@ plot_groups <- function(tab, col_users, col_nonusers, title) {
   # of each bar (hjust moves the label outside the bar)
   ggplot(long, aes(x = Value, y = Option, fill = Group)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.75) +
-    geom_text(aes(label = round(Value, 1)),
+    geom_text(aes(label = if (digits == 2) sprintf("%.2f", Value) else as.character(round(Value, digits))),
               position = position_dodge(width = 0.8), hjust = -0.15, size = 3.5) +
     # colours and layout: extra room on the right of the plot for the labels, the
     # legend above the plot so it never covers the bars
     scale_fill_manual(values = c("Users" = "lightblue", "Non-users" = "orange")) +
-    scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
+    scale_x_continuous(limits = x_limits, expand = expansion(mult = c(0, 0.12))) +
     labs(title = title, x = NULL, y = NULL, fill = NULL) +
     theme_minimal(base_size = 12) +
     theme(legend.position = "top",
@@ -1911,6 +1911,7 @@ tab1
 #to do the graph
 plot_groups(tab1, "Users", "Nonusers", "Situations in which AI is used (number of mentions)")
 ggsave(file.path("output", "graph_question1.png"), width = 10, height = 5.5, dpi = 200)
+ggsave(file.path("output", "graph_question1.pdf"), width = 10, height = 5.5)
 
 
 # profile of the users: practical uses (career, everyday), emotional uses
@@ -1985,14 +1986,17 @@ tab2c
 #graph 2a: role in the decisions
 plot_groups(tab2a, "Pct_users", "Pct_nonusers", "Role in decisions (% of group)")
 ggsave(file.path("output", "graph_question2a.png"), width = 10, height = 5.5, dpi = 200)
+ggsave(file.path("output", "graph_question2a.pdf"), width = 10, height = 5.5)
 
 #graph 2b: effect on the talking with people
 plot_groups(tab2b, "Pct_users", "Pct_nonusers", "Effect on talking to people (% of group)")
 ggsave(file.path("output", "graph_question2b.png"), width = 10, height = 5.5, dpi = 200)
+ggsave(file.path("output", "graph_question2b.pdf"), width = 10, height = 5.5)
 
 #graph 2c: first reaction on a dilemma
 plot_groups(tab2c, "Pct_users", "Pct_nonusers", "First reaction to a personal dilemma (% of group)")
 ggsave(file.path("output", "graph_question2c.png"), width = 10, height = 5.5, dpi = 200)
+ggsave(file.path("output", "graph_question2c.pdf"), width = 10, height = 5.5)
 
 
 ## D. Q3 - Trust in AI ----
@@ -2035,8 +2039,9 @@ tab3
 
 # plot of the means (the scale goes from 1 to 5), saved as a PNG
 #how to to the graph
-plot_groups(tab3, "Users", "Nonusers", "Mean agreement (scale 1-5)")
+plot_groups(tab3, "Users", "Nonusers", "Mean agreement (scale 1-5)", digits = 2, x_limits = c(0, 5))
 ggsave(file.path("output", "graph_question3.png"), width = 10, height = 5.5, dpi = 200)
+ggsave(file.path("output", "graph_question3.pdf"), width = 10, height = 5.5)
 
 
 # ##############################################################################
@@ -2112,3 +2117,26 @@ fisher.test(fear_table)$p.value  # expected: 0.045 (indicative, not corrected)
 
 # save the table (remove the # in front of the line to write the file)
 # write.csv(link_tab, "tab_link.csv", row.names = FALSE)
+
+# Export the H4 and H5 relationships shown in the report using the same
+# plot_line helper and the variables used for their unadjusted analyses.
+h4_plot <- plot_line(survey, ses_ladder, ai_support_freq,
+  title = "AI use for emotional support by perceived social status",
+  xlab = "Social ladder (1 = lowest, 10 = highest)", xbreaks = 1:10)
+h5_plot <- plot_line(df, support_num, ai_support_freq,
+  title = "AI use for emotional support by having someone to talk to",
+  xlab = "How often there is someone to talk to (0 = Never, 3 = Always)",
+  xbreaks = 0:3)
+ggsave(file.path("output", "h4_social_status.pdf"), h4_plot, width = 7, height = 7)
+ggsave(file.path("output", "h5_human_support.pdf"), h5_plot, width = 7, height = 7)
+
+# Finish the multi-page graphics device before copying the vector graphics used
+# by LaTeX. The tracked images let the report compile without running R first.
+while (grDevices::dev.cur() > 1) grDevices::dev.off()
+dir.create("images", showWarnings = FALSE, recursive = TRUE)
+report_plots <- c("plots.pdf", "h4_social_status.pdf", "h5_human_support.pdf",
+                  "graph_question1.pdf", "graph_question2a.pdf",
+                  "graph_question2b.pdf", "graph_question2c.pdf", "graph_question3.pdf")
+if (!all(file.copy(file.path("output", report_plots), file.path("images", report_plots), overwrite = TRUE))) {
+  stop("Could not copy one or more report plots into images/.")
+}
