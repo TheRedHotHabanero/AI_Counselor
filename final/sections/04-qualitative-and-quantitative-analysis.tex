@@ -88,7 +88,7 @@ On the 1--10 social ladder, respondents (n = 200) place themselves at 6.8 on ave
 
 \textbf{AI use - General vs Emotional support}
 
-The two behaviours are almost symmetrical. For general use, 171 of 202 respondents (85\%) use AI at least a few times a week, 97 of them daily. For emotional support, 87 (43\%) never use it, 66 (33\%) rarely and only 21 (10\%) weekly or more. Since the outcome of the regressions - emotional-support use - is piled up at the low end, with 43\% of zeros, the results were also checked with Spearman\textquotesingle s rank correlation, which compares the ordering of the answers and does not require them to follow a normal distribution.
+The two behaviours are almost symmetrical. For general use, 171 of 202 respondents (85\%) use AI at least a few times a week, 97 of them daily. For personal advice or emotional support, 87 (43\%) never use it, 66 (33\%) rarely and only 21 (10\%) weekly or more. Since the frequency of AI use for personal advice or emotional support, the outcome of the H1--H5 regressions, is piled up at the low end, with 43\% of zeros, the results were also checked with Spearman\textquotesingle s rank correlation, which compares the ordering of the answers and does not require them to follow a normal distribution.
 
 \par\addvspace{\baselineskip}
 \noindent\begin{minipage}{\linewidth}
@@ -96,14 +96,14 @@ The two behaviours are almost symmetrical. For general use, 171 of 202 responden
 {\centering
 \includegraphics[page=9,width=3.54331in,height=0.46\textheight,keepaspectratio]{images/plots.pdf}\par}
 
-{\centering Figure 7. Frequency of AI use: general and for emotional support\par}
+{\centering Figure 7. Frequency of AI use: general and for personal advice or emotional support\par}
 \end{minipage}
 \par\addvspace{\baselineskip}
 
 
 \subsection{\texorpdfstring{\textbf{4.2 Regression analysis}}{4.2 Regression analysis}}\label{regression-analysis}
 
-Hypotheses H1 to H6 were tested with simple linear regressions, estimated in R by ordinary least squares, in which the frequency of AI use for emotional support (in H6, perceived helpfulness) is regressed on each predictor. The results report the coefficient b, its 95\% confidence interval, the p-value and R².
+Hypotheses H1 to H6 were tested with simple linear regressions, estimated in R by ordinary least squares, in which the frequency of AI use for personal advice or emotional support is the outcome for H1--H5, while perceived helpfulness is the outcome for H6. The results report the coefficient b, its 95\% confidence interval, the p-value and R².
 
 While deciding on the model, Karina initially proposed a multiple regression with five predictors (affordability, cost, perceived non-judgement, stigma and general AI use). After group discussion, separate simple regressions were chosen.
 
@@ -111,7 +111,7 @@ This choice reflects the exploratory aim of the study, the missing values in som
 
 Hypothesis H7 is the only one not described by a regression, since it does not relate two variables, but rather asks whether most (\textgreater{} 50\%) of the users (n = 103) are aware of the risks of using AI for emotional support, namely privacy, unsafe advice and sycophancy. The 1--5 answers were grouped into ``agree'' (4--5) and ``do not agree'' (1--3) and the proportion who agree was computed with its exact binomial 95\% confidence interval. H7 is supported only if the whole interval lies above 50\%.
 
-In H1, it was expected that people who find it harder to afford professional help would turn more to AI for emotional support (\litlink{figure-8}{Figure 8}).
+In H1, it was expected that people who find it harder to afford professional help would turn more to AI for personal advice or emotional support (\litlink{figure-8}{Figure 8}).
 
 \par\addvspace{\baselineskip}
 \noindent\begin{minipage}{\linewidth}
@@ -123,7 +123,7 @@ In H1, it was expected that people who find it harder to afford professional hel
 \end{minipage}
 \par\addvspace{\baselineskip}
 
-For each unit that affordability increases (0--2 scale), AI use for emotional support (0--4 scale) increases on average by 0.16 points (b = +0.158). Those who ticked cost as a barrier used AI on average 0.21 points less than those who did not (b = −0.213). Both signs are the opposite of what was expected.
+For each unit that affordability increases (0--2 scale), AI use for personal advice or emotional support (0--4 scale) increases on average by 0.16 points (b = +0.158). Those who ticked cost as a barrier used AI on average 0.21 points less than those who did not (b = −0.213). Both signs are the opposite of what was expected.
 
 Neither association is significant, since both p-values (0.132 and 0.194) are ≥ 0.05 and both confidence intervals include 0. Each predictor explains only about 1\% of the variation in AI use (R²), so the vast majority of the variation depends on other factors. H1 is therefore not supported.
 
@@ -141,7 +141,7 @@ In H2, more AI use was expected among those with greater fear of judgement or wh
 
 Each extra point of agreement that AI advice is non-judgemental goes with 0.32 more points of AI use (b = +0.316), a significant relationship (p \textless{} 0.001) and the strongest of all: this predictor explains 15.8\% of the variation in use (R²). Those who ticked stigma as a barrier used AI on average 0.38 points more (b = +0.382), in the expected direction but not significant (p = 0.117), possibly because only 23 people ticked it. H2 is therefore supported only for perceived non-judgement.
 
-In H3, greater familiarity with AI was expected to be associated with more use for emotional support (\litlink{figure-10}{Figure 10}).
+In H3, greater familiarity with AI was expected to be associated with more use for personal advice or emotional support (\litlink{figure-10}{Figure 10}).
 
 \par\addvspace{\baselineskip}
 \noindent\begin{minipage}{\linewidth}
@@ -149,11 +149,11 @@ In H3, greater familiarity with AI was expected to be associated with more use f
 {\centering
 \includegraphics[page=21,width=3.82597in,height=0.46\textheight,keepaspectratio]{images/plots.pdf}\par}
 
-{\centering Figure 10. H3, frequency of general AI use and use for emotional support\par}
+{\centering Figure 10. H3, frequency of general AI use and use for personal advice or emotional support\par}
 \end{minipage}
 \par\addvspace{\baselineskip}
 
-Each step up in general AI use goes with 0.21 more points of use for emotional support (b = +0.206), in the expected direction and significant (p = 0.009 \textless{} 0.05). Familiarity explains only a small part of the use since the R² = 3.4\%. H3 is therefore supported.
+Each step up in general AI use goes with 0.21 more points of use for personal advice or emotional support (b = +0.206), in the expected direction and significant (p = 0.009 \textless{} 0.05). Familiarity explains only a small part of the use since the R² = 3.4\%. H3 is therefore supported.
 
 In H4, a lower perceived social status was expected to be associated with more AI use (\litlink{figure-11}{Figure 11}).
 
@@ -181,7 +181,7 @@ Each step up the status ladder goes with 0.03 more points of AI use (b = +0.032)
 
 Both slopes have the expected negative sign (b = −0.068 and b = −0.078), but they are small and not significant (p = 0.504 and p = 0.452; the intervals include 0) and explain only 0.2\% and 0.3\% of the variation. H5 is not supported.
 
-In H6, among users, those who use AI more for emotional support were expected to find it less helpful, on the assumption that over time they would realise that AI is insufficient to give useful emotional support (\litlink{figure-13}{Figure 13}).
+In H6, among users, those who use AI more for personal advice or emotional support were expected to find it less helpful, on the assumption that over time they would realise that AI is insufficient to give useful emotional support (\litlink{figure-13}{Figure 13}).
 
 \par\addvspace{\baselineskip}
 \noindent\begin{minipage}{\linewidth}
