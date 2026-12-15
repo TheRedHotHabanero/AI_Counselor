@@ -1,0 +1,218 @@
+\section{\texorpdfstring{\textbf{Data collection and sources}}{Data collection and sources}}\label{data-collection-and-sources}
+
+\subsection{\texorpdfstring{\textbf{3.1 Survey as the primary source}}{3.1 Survey as the primary source}}\label{survey-as-the-primary-source}
+
+The main source of the study is an online survey, created with Google Forms and titled ``Artificial Intelligence and Personal Advice''. It was addressed to young adults and also included people who had not used AI for personal advice or emotional support, allowing users and non-users to be compared.
+
+\subsection{\texorpdfstring{\textbf{3.2 Structure of the survey}}{3.2 Structure of the survey}}\label{structure-of-the-survey}
+
+The survey is structured around 7 sections and 27 questions. The first section is the consent notice (question 1), which informs participants about the anonymisation of data. In section 2, "Key Concepts", "personal advice" means asking AI for guidance on private decisions, relationships, career dilemmas or everyday choices, while "emotional support" means using AI to vent, share feelings (such as stress, anxiety or excitement) or look for comfort and validation.
+
+The remaining sections cover socio-demographic information and social status (section 3, questions 2--8), support systems and access to professional help (section 4, questions 9--13), the use of AI for personal advice or emotional support in the past year (section 5, questions 14--17), perceptions of AI (section 6, questions 18--24) and real-life situations (section 7, questions 25--27).
+
+Almost all questions are closed, \footnote{Questions 3, 10, 12, 16 and 27.}with single and multiple choices and five-point Likert scales, and five questions have an ``Other'' field (see 3.3). No skip paths were used, so all respondents saw the same questions; non-users were kept in the analyses of H1 to H5 with the frequency they reported in Q15 (mostly "Never"), while H6 and H7 were restricted to users, defined by Q14.
+
+\subsection{\texorpdfstring{\textbf{3.3 Data cleaning and preparation in R}}{3.3 Data cleaning and preparation in R}}\label{data-cleaning-and-preparation-in-r}
+
+As described in Section 1, the survey was distributed online from 5 to 14 November 2026 by all the group members, through social media, personal networks and their universities, and 204 responses were collected. The data were cleaned in R. The columns were renamed with short names and a copy of the data was saved before any other change.
+
+The only filter applied to the whole dataset keeps the people born in 1997 or later and creates the variable ``Age'' as 2026 minus the year of birth. The filter removed two people (from 204 to 202 respondents), who are outside the definition of ``young adults'', and no other respondent was excluded. All the other interventions concerned single answers, not respondents. Empty cells and ``Prefer not to say'' answers became missing values (NA).
+
+Afterwards labels were standardised, for example, ``Colleagues'' was merged with ``Friends''. Typos and text variants were also corrected. In the ``Other'' fields, free answers were recoded into existing categories when the meaning was clear. Answers that could not be assigned or were not relevant became missing data. Contradictions inside a single answer were solved by removing the incompatible part.
+
+Another check concerns the consistency between Q14 and Q15. Fourteen people gave conflicting answers: 13 answered ``No'' to Q14 but reported a frequency above ``Never'' in Q15, and one answered ``Yes'' but reported ``Never''.
+
+They were not excluded, because group membership is based on the direct answer to Q14. Missing values remain NA and each analysis uses the cases with valid answers for the variables involved, so the sample size changes. The final result is 202 respondents, divided into two groups based on the answer to Q14: 103 ``users'' who used AI for personal advice or emotional support in the past year and 99 ``non users'', who did not.
+
+\subsection{\texorpdfstring{\textbf{3.4 Variables used in the analyses}}{3.4 Variables used in the analyses}}\label{variables-used-in-the-analyses}
+
+The table below lists, for each hypothesis, the variables used, their coding and the corresponding questions (Q).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0659}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1823}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0659}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2940}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1470}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2451}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Hyp.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Variable}\footnotemark{}
+% Table footnote: Variable names are simplified labels of those used in the R code (e.g. no\_judgment = No.judgment.AI.advice).
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Q.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Type}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Coding}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{All}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ai\_support\_freq
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q15
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome (Y): frequency of AI use for personal advice or emotional support
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinal (0--4)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0 = Never, 1 = Rarely, 2 = A few times a month, 3 = A few times a week, 4 = Daily
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+afford\_num
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q13
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ability to afford regular sessions with a mental health professional
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinal (0--2)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0 = Could not afford, 1 = Afford with some difficulty, 2 = Comfortably afford
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bar\_cost
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q12
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cost ticked as a barrier to professional help
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 = Ticked, 0 = Not ticked
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+no\_judgment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q20
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Agreement with ``I like that AI offers advice without judging me''
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Likert (1--5)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 = Low agreement, 5 = High agreement
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bar\_stigma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q12
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fear of judgement or stigma ticked as a barrier to professional help
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 = Ticked, 0 = Not ticked
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H3}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+genai\_freq\_num
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q8
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frequency of general AI use (familiarity)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinal (0--4)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Same coding as ai\_support\_freq
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H4}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ses\_ladder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Self-perceived position on the social ladder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinal (1--10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Higher = higher perceived position
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H5}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+support\_num
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q9
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How often someone is available to listen
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinal (0--3)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0 = Never, 1 = Rarely, 2 = Most of the time, 3 = Always
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H5}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+network\_size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Types of close people one can talk to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Count (0--3)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Friends + partner + family named
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H6}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+helpfulness
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q17
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome (users only): perceived helpfulness of AI support; the predictor is ai\_support\_freq
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Likert (1--5)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 = Low, 5 = High
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{H7}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+privacy\_worry\\
+unsafe\_risks\\
+pleasing\_bias\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Q23\\
+Q24\\
+Q21\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Users only: agreement that each risk is a concern (privacy, unsafe advice in a crisis, constant validation)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Likert (1--5), dichotomised
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+``Aware'' = score 4--5; share tested against 50\%
+\end{minipage} \\
+\end{longtable}
+\footnotetext{Variable names are simplified labels of those used in the R code (e.g. no\_judgment = No.judgment.AI.advice).}
+
+Table 2. Variables used in the analyses
+
+\subsection{\texorpdfstring{\textbf{3.5 Scientific sources and background data}}{3.5 Scientific sources and background data}}\label{scientific-sources-and-background-data}
+
+The research draws on three studies on the use of AI for mental health support, chosen because they offer different and complementary types of evidence (a review, a survey and a qualitative study).
+
+The narrative review by Bodner and colleagues (2026), based on 19 sources, estimates that about 27\% of AI users have used it for mental health support, although with high uncertainty, since the reported percentages range from 3\% to 70\%. It shows why a percentage from a single survey is not a stable rate for the population.
+
+The study by Díaz and Huguet (2026), published in the Journal of Public Health, combines twelve interviews with university students and an online survey of 500 Catalan-speaking participants aged 16 to 90. Of the participants, 17.2\% (23.1\% of those who had used ChatGPT) used it for mental health support, and 13 of these 86 users (15.1\%) did it as a substitute for human or professional support. Among those who had never used it, 41.7\% say they do not know it well enough. This study was useful for the hypotheses on familiarity, accessibility and risk.
+
+The qualitative study by Siddals, Torous and Coxon (2024) interviewed 19 people with experience of using generative AI chatbots for mental health and wellbeing. Most participants described an ``emotional sanctuary'', since the chatbot felt understanding, kind, non-judgemental and always available. Many turned to chatbots since therapy was not an option due to the cost and availability or because it did not give them the help they were looking for. Nevertheless, the sample is small and self-selected, so it does not show how common these experiences are.
+

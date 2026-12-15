@@ -1,0 +1,606 @@
+\section{\texorpdfstring{\textbf{Qualitative and quantitative analysis}}{Qualitative and quantitative analysis}}\label{qualitative-and-quantitative-analysis}
+
+\subsection{\texorpdfstring{\textbf{4.1 Descriptive statistics}}{4.1 Descriptive statistics}}\label{descriptive-statistics}
+
+\textbf{Age}
+
+There are 202 respondents age 18 to 29, the age mean is 22.8, median 22 and the standard deviation 2.4. The distribution peaks at 22 (61 people, 30\%) and is not normal (Shapiro--Wilk p \textless{} 0.001).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.48848in,height=0.46\textheight,keepaspectratio]{images/image15.png}
+
+Figure 1. Age distribution of the sample
+\end{minipage}
+
+\textbf{Gender}
+
+There are 107 women (53\%) and 92 men (46\%) with 3 missing answers (1.5\%). The split is close to balanced, with a slight majority of women.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.48282in,height=0.46\textheight,keepaspectratio]{images/image11.png}
+
+Figure 2. Distribution by gender
+\end{minipage}
+
+\textbf{Occupation}
+
+In terms of main occupation, 166 are students (82\%), 30 employed (15\%), 5 unemployed (2.5\%) and 1 blank.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.35052in,height=0.46\textheight,keepaspectratio]{images/image13.png}
+
+Figure 3. Main occupation
+\end{minipage}
+
+\textbf{Nationality}
+
+There are 161 Italians (80\%), 24 non-Europeans (12\%) and 14 non-Italian Europeans (7\%), plus 3 missing answers. Together with the occupation, this indicates a convenience sample, that is, one made up of people who were easiest to reach through the group\textquotesingle s own networks and not selected at random, concentrated among Italian university students, so the results cannot be generalised.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.4651in,height=0.46\textheight,keepaspectratio]{images/image10.png}
+
+Figure 4. Distribution by nationality
+\end{minipage}
+
+\textbf{Parents' education}
+
+Of the 198 who answered about their parents' education, 40\% report high school or a vocational qualification, 30\% a master's degree or higher, 26\% a bachelor's degree and 3.5\% middle school or below. Most respondents therefore come from families with a medium to high educational background, with very few from the lowest.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.54331in,height=0.46\textheight,keepaspectratio]{images/image9.png}
+
+Figure 5. Parents' education level
+\end{minipage}
+
+\textbf{Social ladder (1--10)}
+
+On the 1--10 social ladder, respondents (n = 200) place themselves at 6.8 on average (median 7, SD 1.4), and three quarters (74\%) choose a position between 6 and 8, while only 13 (6.5\%) are at 4 or below. The distribution is skewed to the left and a Shapiro--Wilk test, which checks whether the data follow a normal distribution, rejects normality (p \textless{} 0.001). Because so few people are at the bottom, this variable (H4) has little variation to work with, which makes a relationship with AI use harder to measure.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.54331in,height=0.46\textheight,keepaspectratio]{images/image12.png}
+
+Figure 6. Perceived position on the social ladder (1--10)
+\end{minipage}
+
+\textbf{AI use - General vs Emotional support}
+
+The two behaviours are almost symmetrical. For general use, 171 of 202 respondents (85\%) use AI at least a few times a week, 97 of them daily. For emotional support, 87 (43\%) never use it, 66 (33\%) rarely and only 21 (10\%) weekly or more. Since the outcome of the regressions - emotional-support use - is piled up at the low end, with 43\% of zeros, the results were also checked with Spearman\textquotesingle s rank correlation, which compares the ordering of the answers and does not require them to follow a normal distribution.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.54331in,height=0.46\textheight,keepaspectratio]{images/image16.png}
+
+Figure 7. Frequency of AI use: general and for emotional support
+\end{minipage}
+
+
+\subsection{\texorpdfstring{\textbf{4.2 Regression analysis}}{4.2 Regression analysis}}\label{regression-analysis}
+
+Hypotheses H1 to H6 were tested with simple linear regressions, estimated in R by ordinary least squares, in which the frequency of AI use for emotional support (in H6, perceived helpfulness) is regressed on each predictor. The results report the coefficient b, its 95\% confidence interval, the p-value and R².
+
+While deciding on the model, Karina initially proposed a multiple regression with five predictors (affordability, cost, perceived non-judgement, stigma and general AI use). After group discussion, separate simple regressions were chosen.
+
+This choice reflects the exploratory aim of the study, the missing values in some predictors (n = 175--177 instead of 202), which would exclude those respondents from a multiple regression altogether, and the instability of the coefficients with 202 respondents and predictors that may be related to each other. The drawback of not using a multiple regression is that, by analysing each factor on its own, the relationships that may exist between them are ignored.
+
+Hypothesis H7 is the only one not described by a regression, since it does not relate two variables, but rather asks whether most (\textgreater{} 50\%) of the users (n = 103) are aware of the risks of using AI for emotional support, namely privacy, unsafe advice and sycophancy. The 1--5 answers were grouped into ``agree'' (4--5) and ``do not agree'' (1--3) and the proportion who agree was computed with its exact binomial 95\% confidence interval. H7 is supported only if the whole interval lies above 50\%.
+
+In H1, it was expected that people who find it harder to afford professional help would turn more to AI for emotional support (Figure 8).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=6.1in,height=0.46\textheight,keepaspectratio]{images/image2.png}
+
+Figure 8. H1, affordability of therapy (left) and cost as a barrier (right)
+\end{minipage}
+
+For each unit that affordability increases (0--2 scale), AI use for emotional support (0--4 scale) increases on average by 0.16 points (b = +0.158). Those who ticked cost as a barrier used AI on average 0.21 points less than those who did not (b = −0.213). Both signs are the opposite of what was expected.
+
+Neither association is significant, since both p-values (0.132 and 0.194) are ≥ 0.05 and both confidence intervals include 0. Each predictor explains only about 1\% of the variation in AI use (R²), so the vast majority of the variation depends on other factors. H1 is therefore not supported.
+
+In H2, more AI use was expected among those with greater fear of judgement or who perceive AI advice as non-judgemental (Figure 9).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=6.1in,height=0.46\textheight,keepaspectratio]{images/image3.png}
+
+Figure 9. H2, perceived non-judgement of AI advice (left) and stigma as a barrier (right)
+\end{minipage}
+
+Each extra point of agreement that AI advice is non-judgemental goes with 0.32 more points of AI use (b = +0.316), a significant relationship (p \textless{} 0.001) and the strongest of all: this predictor explains 15.8\% of the variation in use (R²). Those who ticked stigma as a barrier used AI on average 0.38 points more (b = +0.382), in the expected direction but not significant (p = 0.117), possibly because only 23 people ticked it. H2 is therefore supported only for perceived non-judgement.
+
+In H3, greater familiarity with AI was expected to be associated with more use for emotional support (Figure 10).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.82597in,height=0.46\textheight,keepaspectratio]{images/image8.png}
+
+Figure 10. H3, frequency of general AI use and use for emotional support
+\end{minipage}
+
+Each step up in general AI use goes with 0.21 more points of use for emotional support (b = +0.206), in the expected direction and significant (p = 0.009 \textless{} 0.05). Familiarity explains only a small part of the use since the R² = 3.4\%. H3 is therefore supported.
+
+In H4, a lower perceived social status was expected to be associated with more AI use (Figure 11).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.76571in,height=0.46\textheight,keepaspectratio]{images/image7.png}
+
+Figure 11. H4, perceived social status
+\end{minipage}
+
+Each step up the status ladder goes with 0.03 more points of AI use (b = +0.032), the opposite sign to the one expected, and the association is not significant (p = 0.543). The shaded band is the 95\% confidence interval of the line. Its width shows how imprecise the estimate is. With p = 0.543, a confidence interval for b that includes 0 and R² = 0.2\%, there is no evidence of a relationship. H4 is not supported.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.86343in,height=0.46\textheight,keepaspectratio]{images/image17.png}
+
+Figure 12. H5, someone to talk to
+\end{minipage}
+
+Both slopes have the expected negative sign (b = −0.068 and b = −0.078), but they are small and not significant (p = 0.504 and p = 0.452; the intervals include 0) and explain only 0.2\% and 0.3\% of the variation. H5 is not supported.
+
+In H6, among users, those who use AI more for emotional support were expected to find it less helpful, on the assumption that over time they would realise that AI is insufficient to give useful emotional support (Figure 13).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.48027in,height=0.46\textheight,keepaspectratio]{images/image5.png}
+
+Figure 13. H6, frequency of use and helpfulness
+\end{minipage}
+
+Each step up in frequency of use goes with 0.22 more points of helpfulness, with b = +0.225. The relationship is significant, as p = 0.009 and the interval excludes 0, and it explains 6.8\% of the variation. However, the association is positive, which is the opposite of the negative one expected, as those who use AI more find it more helpful, and H6 is therefore not supported. The data are cross-sectional and do not show the direction of the relationship, so those who find AI helpful may use it more, or the reverse.
+
+The table summarises the R output for the linear regressions.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.2058}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1764}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0764}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0764}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.2004}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hyp.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Predictor (expected sign)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{n}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{b}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95\% CI of b}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{r}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{R²}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{p}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Result}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[b]{\linewidth}\raggedright
+H1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+afford\_num (−)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+175
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.158
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.048, 0.363{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.11
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.3\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.132
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bar\_cost (+)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+177
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.213
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.536, 0.109{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.0\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.194
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+no\_judgment (+)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+202
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.316
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}0.214, 0.417{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.40
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+15.8\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textless{} 0.001
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bar\_stigma (+)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+177
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.382
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.096, 0.861{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.12
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.4\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.117
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+genai\_freq\_num (+)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+202
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.206
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}0.052, 0.360{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.18
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3.4\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.009
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ses\_ladder (−)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+200
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.032
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.072, 0.137{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.04
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.2\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.543
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+support\_num (−)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+202
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.068
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.269, 0.133{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.05
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.2\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.504
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+network\_size (−)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+200
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.078
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}−0.283, 0.127{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+−0.05
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.3\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.452
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ai\_support\_freq (−), outcome: helpfulness
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.225
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+{[}0.058, 0.391{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++0.26
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+6.8\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.009
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+H0 rejected, opposite sign
+\end{minipage} \\
+\end{longtable}
+
+Table 3. Summary of the simple regressions
+
+In H7, among users (n = 103), most (more than 50\%) were expected to be aware of the risks (Figure 14).
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=3.88367in,height=0.46\textheight,keepaspectratio]{images/image14.png}
+
+Figure 14. H7, awareness of risks (users only)
+\end{minipage}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2705}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1764}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0941}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2469}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2121}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Risk}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Agree (4--5)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{n}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Exact 95\% CI}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Result}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[b]{\linewidth}\raggedright
+Privacy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+48.5\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+103
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+{[}38.6\%, 58.6\%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Unsafe advice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+52.4\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+103
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+{[}42.4\%, 62.4\%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Constant validation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+57.3\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+103
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+{[}47.2\%, 67.0\%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Not supported
+\end{minipage} \\
+\end{longtable}
+
+About half of the users agree on each risk. With only 103 users the margin of error is wide, and as every interval includes values of 50\% or below, it cannot be concluded that most users are aware of the risks. H7 is therefore not supported.
+
+\textbf{Spearman's Coefficient of Correlation}
+
+Since the scales are ordinal and the answers concentrate on a few values, the regressions were checked with Spearman's rho, which uses only the ordering of the answers. Binary predictors are left out, since the regression already compares two groups.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1803}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4754}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1639}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1803}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Hypothesis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Predictor}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{rho}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{p-value}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[b]{\linewidth}\raggedright
+H1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Affordability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
++0.121
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.111
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Non-judgement of AI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
++0.426
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textless{} 0.001
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+General AI use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
++0.146
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.038
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Social status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
++0.071
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.316
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Someone to talk to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+−0.020
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.780
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Network size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+−0.022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.754
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+H6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frequency → helpfulness
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
++0.259
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+0.009
+\end{minipage} \\
+\end{longtable}
+
+Table 4. Spearman's rho \& comparison with the regressions
+
+In all cases, rho has the same sign and leads to the same decision as the regression (in H3, p = 0.038, higher than the regression's 0.009 but below 0.05). In H5, an ordinal logistic model (polr) confirms it (coefficient −0.032; t = −0.17).
+
+\subsection{\texorpdfstring{\textbf{4.3 Qualitative comparison of users and non-users}}{4.3 Qualitative comparison of users and non-users}}\label{qualitative-comparison-of-users-and-non-users}
+
+The analysis was guided by three questions: what people use AI for, whether AI works as a bridge towards other people or as a substitute for them, and how much people trust AI. One specific link was then examined with Fisher's exact test, and the results were brought together in a final comparison table organised by hypothesis.
+
+\textbf{Question 1: What do people use AI for?}
+
+On the multiple-response question about the situations in which respondents had used AI, users most often selected career or academic choices (62 of 103), followed by relationship advice (44), venting about stress or anxiety (40), and exploring feelings without feeling judged (37), while 35 selected everyday life choices. Since respondents could select more than one answer, these counts are not mutually exclusive.
+
+Among the 101 users with a valid answer to the situations item, 43 used AI for both practical and emotional matters, 29 for practical matters only, 26 for emotional matters only, and 3 selected neither. This suggests that uses crossed the boundary between everyday advice and emotional support.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=4.10977in,height=0.46\textheight,keepaspectratio]{images/image1.png}
+
+Figure 15. Situations in which respondents had used AI
+\end{minipage}
+
+\textbf{Question 2: Does AI work as a bridge or as a substitute?}
+
+A similar pattern appears in the way respondents used AI when making personal decisions. Among users, 56.3\% said they used it purely to brainstorm options while keeping the decision to themselves, 31.1\% mainly to confirm or refine a choice they had already made, and only 7.8\% said they relied heavily on it to make the final choice, which suggests that AI usually accompanies the decision without taking it over.
+
+The answers about talking to people give a qualified picture of how AI fits into human support. Among users, 47.6\% said that talking to AI did not affect how much they talked to other people, 41.7\% that it helped them clear their head while they still felt a need to talk to a person, and 5.8\%, corresponding to six respondents, that it reduced their need to talk to others. When asked what their most likely reaction would be when faced with a personal dilemma late at night or when no one is available to talk, 33 users and 9 non-users said they would open an AI tool first, whereas 24.3\% of users said they would wait until a trusted person became available, compared with 55.6\% of non-users.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=6.1in,height=0.46\textheight,keepaspectratio]{images/image4.png}
+
+Figure 16. Role of AI in decisions, effect on talking to people and first reaction to a personal dilemma
+\end{minipage}
+
+\textbf{Question 3: How much do people trust AI?}
+
+Four five-point items were then compared: whether it is easier to discuss personal matters with AI than with people, whether AI is a regular way to handle personal difficulties, whether AI advice is non-judgemental, and whether AI gives more objective and unbiased advice than people close to the respondent. These ordered scores were compared between users and non-users with the Mann--Whitney test, which tests whether two independent groups differ in their answers by comparing the ordering of the answers, without requiring a normal distribution. Users scored higher than non-users on all four items, with p-values below .001 for each. The largest gap concerned non-judgement, where users' mean was 2.98 and non-users' mean was 1.84. However, user averages remained at or below the scale midpoint, so these data do not show that users generally preferred AI to people or considered it fully objective.
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\includegraphics[width=5.89952in,height=0.46\textheight,keepaspectratio]{images/image6.png}
+
+Figure 17. Mean agreement with four statements about AI on a 1--5 scale (users and non-users)
+\end{minipage}
+
+\textbf{Fisher test and comparison table}
+
+An exploratory connection was also examined between a reported barrier and an emotional use, to see whether fear of judgement goes together with valuing AI as a space without judgement. Among users who named fear of judgement as a barrier to professional care, 10 of 16 (62.5\%) said they had used AI to explore thoughts or feelings without feeling judged, compared with 25 of 76 (32.9\%) among those who did not name it. Fisher\textquotesingle s exact test, which tests whether two proportions differ and remains valid with small groups, gave p = 0.045. As the comparison was not corrected for multiple testing, it should be read as exploratory.
+
+Percentages on barriers, affordability and AI in the support network are calculated on valid answers in each group.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1999}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5644}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2357}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Hypothesis}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Comparison between users and non-users}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Result}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{H1: cost}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cost as a barrier: 44 users (47.3\%) and 47 non-users (56.0\%). Could not afford regular sessions: 21 (21.0\%) and 32 (33.0\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{H2: judgement}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fear of judgement as a barrier: 16 (17.2\%) and 7 (8.3\%). Non-judgement mean: 2.98 and 1.84. Among users, 62.5\% of those naming the barrier and 32.9\% of the others explored feelings without feeling judged
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Supported for perceived non-judgement only
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{H5: someone to listen}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AI in the support network: 50 users (49.5\%) and no non-users. Friends: 89 and 93. Family: 67 and 56
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Not supported; no evidence of substitution
+\end{minipage} \\
+\end{longtable}
+
+Table 5. Comparison of users and non-users by hypothesis ( H3, H4, H6 and H7 are tested in Section 4.2)
+
+Reading alongside the statistical results in Section 4.2, the answers discussed here support the association with perceived non-judgement, since this is the item on which users and non-users differ most. They also qualify it, because the users' average remains around the scale midpoint, and they cannot show whether the perception came before the use or followed from it.
+
+\subsection{\texorpdfstring{\textbf{4.4 Comparison with the literature}}{4.4 Comparison with the literature}}\label{comparison-with-the-literature}
+
+The findings are consistent with the selected literature in some respects and differ in others. The importance of non-judgement is in line with the interviews by Siddals et al. (2024), in which participants described an emotionally safe space, and with Díaz and Huguet (2026), where three of the 12 students interviewed in the first phase named its non-stigmatising nature as a facilitator. In the same study, insufficient knowledge was a common reason for non-use, which offers a plausible link with the result on familiarity. The absence of a significant affordability result does not disprove the experiences reported by Siddals et al., where many participants turned to a chatbot because human help was too expensive or unavailable; it only means that the small, student-heavy sample showed no clear association.
+

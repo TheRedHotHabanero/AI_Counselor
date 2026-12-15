@@ -18,3 +18,5 @@ START_PROMPT.md
 .opencode/
 .claude/
 skills/
+/final/build/
+/final/output/

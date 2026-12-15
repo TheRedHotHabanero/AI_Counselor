@@ -2,6 +2,7 @@
 *.R text eol=lf
 *.md text eol=lf
 *.csv text eol=lf
+/final/data/final_data.csv -text
 *.Rproj text eol=lf
 *.docx binary
 *.jpeg binary
